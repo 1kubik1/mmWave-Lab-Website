@@ -1,0 +1,571 @@
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: monospace;
+}
+
+body {
+    height: 100vh;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 20px;
+  background: transparent;
+  transition: background-color 0.5s ease, box-shadow 0.5s ease, padding 0.5s ease;
+  z-index: 1000;
+}
+
+header .navbar {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+header.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.3);
+  padding: 20px 25px;
+}
+header {
+  will-change: transform;
+  transition:
+    transform .28s ease,
+    background-color .5s ease,
+    box-shadow .5s ease,
+    padding .5s ease;
+}
+header.header--hidden {
+  transform: translateY(-100%);
+}
+
+.navbar .logo{
+    font-size:2.1rem;
+    font-weight: 600;
+}
+
+.navbar .logo span {
+    color: #065a60;
+}
+
+.navbar .menu-links {
+    display:flex;
+    gap:40px;
+    list-style: none;
+}
+
+.navbar a{
+    color:#0f172a;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.navbar a:hover{
+    color: #0ea5a6;
+}
+
+.navbar #grc-page {
+  text-decoration: underline;
+}
+
+.hero-section {
+    background: linear-gradient(#f8fafc, #d2eaf8);
+}
+
+.equipment-section {
+    background: linear-gradient(#d2eaf8,#bfcaee);
+} 
+
+.capabilities-section {
+    background: linear-gradient(#bfcaee, #bfcaee);
+}
+
+.test-cases-section {
+    background: linear-gradient(#bfcaee, #d2eaf8);
+} 
+
+.contact-container {
+    background: linear-gradient(#d2eaf8,#f8fafc);
+}
+
+.hero-section, 
+.capabilities-section, 
+.test-cases-section, 
+.equipment-section, 
+.contact-container{
+  min-height: 70vh;
+  height: 40vh;
+  display: flex;
+  align-items: center;
+  padding: 24px, 20px, 32px, 20px;
+}
+
+.hero-section .content, 
+.capabilities-section .content, 
+.test-cases-section .content, 
+.equipment-section .content {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 6vw, 80px);
+}
+
+.hero-section .content h1, 
+.capabilities-section .content h1, 
+.test-cases-section .content h1, 
+.equipment-section .content h1{
+    color: #0f172a;
+    font-size: 3rem;
+    max-width: 600px;
+}
+
+.hero-section .content p, 
+.capabilities-section .content p, 
+.test-cases-section .content p, 
+.equipment-section .content p,
+.section-right p{
+    color: #475569;
+    font-weight: 600;
+    margin: 8px 0 10px;
+    margin-left: 0;
+    line-height: 1.55;
+    max-width: 60ch;
+}
+
+.hero-section .content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.hero-left img {
+  width: 280px;
+  max-width: 35vw;
+}
+
+.hero-right h1 {
+  font-size: 2.8rem;
+  color: #000;
+  margin-bottom: 20px;
+}
+
+.hero-right p, 
+.capabilities-section p, 
+.test-cases-section p {
+  font-size: 1.2rem;
+  color: #333;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.hero-section .cta-row{ 
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  justify-content: flex-start; /* desktop */
+  flex-wrap: wrap;
+}
+
+.hero-section .btn{
+  background:#0ea5a6; color:#fff; border:2px solid #0ea5a6; 
+  border-radius:28px; padding:10px 20px; font-weight:700; text-decoration:none; display:inline-block;
+  transition:.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-section .btn:hover{ 
+  background:transparent; color:#065a60; 
+}
+
+.hero-section .btn-ghost{
+  background:transparent; border:2px solid #0f172a; color:#0f172a;
+}
+
+.hero-section .btn-ghost:hover{ 
+  background:#0f172a; color:#fff; 
+}
+
+/* Układ dwóch kolumn dla sekcji: obraz + tekst */
+.capabilities-section .content,
+.test-cases-section .content,
+.equipment-section .content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+}
+
+
+#main{
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(#bfcaee, #d2eaf8);
+    display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+    gap: 30px;
+}
+h1{
+    color: rgba(0, 0, 0, 0.646);
+    font-size: 60px;
+    word-spacing: 15px;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-top: 60px;
+}
+#main>h1 span{
+    -webkit-text-stroke: 1px lightcoral;
+    color: red;
+}
+#wrapper{
+    height: 60vh ;
+    
+    display: flex;
+    padding: 20px 50px;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    
+}
+
+#wrapper i{
+    font-size: 25px;
+    pointer-events: none
+}
+#image-container{
+    height: 100%;
+    width: 50vw;
+    overflow: hidden;
+    padding: 0px 30px;
+    
+}
+#image-carousel{
+    display: flex;
+    height: 100%;
+    width: 100%;
+    gap: 100px;
+    position: relative;
+}
+#image-carousel img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+    position: absolute;
+    transition: 1s; 
+    padding: 0px 15px;
+}
+button{
+    cursor: pointer;
+    padding: 10px;
+    background-color: transparent;
+    border-radius: 10px;
+}
+
+
+/* obrazki */
+.capabilities-section .section-left img,
+.test-cases-section .section-left img,
+.equipment-section .section-left img {
+  display: block;
+  width: clamp(260px, 32vw, 520px); /* rośnie do ~520px, sensowne na desktopie */
+  height: auto;
+  max-height: 60vh;                 /* nigdy nie większe niż 60% wysokości okna */
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* capabilities, equipment, contact – odwrócony układ */
+.test-cases-section .content, 
+.equipment-section .content, 
+.contact-container {
+  flex-direction: row-reverse;
+}
+
+/* tekst i przycisk */
+.section-right h1 {
+  font-size: 2.8rem;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+.section-right p {
+  font-size: 1.2rem;
+  color: #333;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.bullets{ 
+  margin:8px 0 0;
+   padding-left:18px;
+  }
+.bullets li{
+   margin:4px 0;
+   }
+
+.contact-container{
+    justify-content: space-evenly;
+}
+
+.contact-left {
+    display:flex;
+    flex-direction: column;
+    align-items: start;
+    gap:20px;
+}
+
+.contact-left-title h2{
+    font-weight: 600;
+    color: #0f172a;
+    font-size:40px;
+    margin-bottom: 5px;
+}
+
+.contact-left-title hr{
+    border:none;
+    width:120px;
+    height:5px;
+    background-color: #0ea5a6;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.contact-inputs {
+    width:400px;
+    height: 50px;
+    border: none;
+    outline: none;
+    padding-left: 25px;
+    font-weight: 500px;
+    color:#666;
+    border-radius: 50px;
+}
+
+.contact-left textarea{
+    height: 140px;
+    padding-top: 15px;
+    border-radius: 20px;
+}
+
+.contact-inputs:focus {
+    border:2px solid #0ea5a6;
+}
+
+.contact-inputs::placeholder{
+    color: #a9a9a9;
+}
+
+.contact-left button{
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 16px;
+    color: #fff;
+    gap: 10px;
+    border:3px solid #065a60;
+    border-radius: 50px;
+    background: #0ea5a6;
+    cursor:pointer;
+    transition: .25s ease;
+}
+
+.contact-left button:hover {
+  background-color:#065a60;
+}
+
+.contact-left button img{
+    height: 15px;
+}
+
+.contact-right .contact-logo{
+    height: 200px;
+    width: auto;
+    flex: 0 0 auto;
+    object-fit: contain;
+    filter:none;
+}
+    
+    .footer{
+    background-color: #475569;
+    text-align:center;
+    }
+    
+    .footer .row{
+    width:100%;
+    padding:2% 0%;
+    }
+    
+    .footer #copyright{
+      color:rgba(255,255,255,.9);
+      font-size: .9em;
+    }
+
+#menu-btn {
+    color:#0f172a;
+    cursor: pointer;
+    display: none;
+}
+
+#close-menu-btn {
+    display: none;
+    position:absolute;
+    right: 20px;
+    top: 20px;
+    cursor: pointer;
+}
+
+
+
+
+/*---------------------MEDIA SCREEN--------------------*/
+@media (max-width: 900px) {
+
+  /* NAVBAR: mniejsza wysokość i typografia */
+  header { padding: 8px 14px; }
+  header.scrolled { padding: 6px 14px; }
+  
+  /* Przyciski w HERO na środku */
+  .hero-section .cta-row { justify-content: center; }
+
+  /* Obrazy – czytelne i nie nachodzą na tekst */
+  .section-left img {
+    width: min(78vw, 380px);
+    max-height: 45vh;
+  }
+
+  .navbar .logo {
+    font-size: 1.25rem;       /* było ~2.1rem */
+    line-height: 1.2;
+    max-width: 75vw;          /* niech długi tytuł się nie rozpycha */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .navbar .menu-links {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    flex-direction: column;
+    width: 260px;
+    height: 100vh;
+    background: #fff;
+    padding: 70px 28px 0;
+    gap: 18px;                /* ciaśniejsze odstępy */
+    transition: left 0.15s ease;
+  }
+
+  header.show-mobile-menu .navbar .menu-links { left: 0; }
+  #close-menu-btn, #menu-btn { display: block; }
+  .navbar a { font-size: 0.98rem; }
+
+  /* SEKCJE: nie wymuszaj 100vh na małych ekranach */
+  .hero-section,
+  .capabilities-section,
+  .test-cases-section,
+  .equipment-section,
+  .contact-container {
+    height: auto;                 /* zamiast 100vh */
+    min-height: calc(100svh - 64px); /* opcjonalnie hero, ale nie ściska */
+    padding: 24px 16px 40px;
+  }
+
+  /* Wspólny układ: kolumna, brak ścisku, centrum */
+  .hero-section .content,
+  .capabilities-section .content,
+  .test-cases-section .content,
+  .equipment-section .content {
+    display: flex;
+    flex-direction: column;       /* obraz i tekst pod sobą */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 22px;                    /* mniejszy odstęp niż 80px */
+    max-width: 94vw;              /* szerzej na mobile */
+    padding: 0;
+  }
+
+  /* OBRAZY: skalowanie, brak nachodzenia na tekst */
+  .hero-left img,
+  .capabilities-section .section-left img,
+  .test-cases-section .section-left img,
+  .equipment-section .section-left img {
+    width: 75vw;                  /* elastycznie */
+    max-width: 360px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .hero-left img {
+    height: 250px;
+    width: auto;
+  }
+
+  /* TYTUŁY i TEKST: mniejsza typografia, pełna szerokość */
+  .hero-right h1,
+  .section-right h1,
+  .hero-section .content h1,
+  .capabilities-section .content h1,
+  .test-cases-section .content h1,
+  .equipment-section .content h1 {
+    font-size: clamp(1.6rem, 6vw, 2rem);
+    line-height: 1.25;
+    margin-bottom: 10px;
+    max-width: 90vw;
+  }
+
+  .hero-right p,
+  .section-right p,
+  .hero-section .content p,
+  .capabilities-section .content p,
+  .test-cases-section .content p,
+  .equipment-section .content p {
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 90vw;              /* zapobiega zawijaniu przy wąskich ekranach */
+    margin: 0 auto;
+  }
+
+  /* PRZYCISKI: ciaśniejsze */
+  .hero-section .content button,
+  .capabilities-section .content button,
+  .test-cases-section .content button,
+  .equipment-section .content button {
+    padding: 9px 18px;
+    font-size: 0.95rem;
+    margin-top: 14px;
+  }
+
+  /* FORMULARZ kontaktowy */
+  .contact-inputs { width: 90vw; max-width: 520px; }
+  .contact-right { display: none; } /* obraz po prawej znika na mobile */
+
+  /* STOPKA: niech linia nie będzie wąska */
+  .footer hr { width: 88%; }
+}
